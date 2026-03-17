@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1.0">
+  <title>Centrum Rowerowe — Onboarding</title>
+  <link rel="stylesheet" href="../shared.css">
+  <style>
+    .screen {
+      background: var(--color-surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 60px;
+      right: 24px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      z-index: 10;
+    }
+
+    .illustration-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 40px 20px;
+      position: relative;
+    }
+
+    .illustration {
+      width: 260px;
+      height: 260px;
+      background: linear-gradient(135deg, #fff0e6 0%, #ffe0cc 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .illustration svg {
+      width: 120px;
+      height: 120px;
+      color: var(--color-primary);
+      stroke-width: 1.2;
+    }
+
+    .illustration::after {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255,78,0,0.1);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    .content-section {
+      padding: 32px 32px 48px;
+      text-align: center;
+    }
+
+    .content-section h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--color-text-primary);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .content-section p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--color-text-secondary);
+      margin-bottom: 32px;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-border);
+    }
+
+    .dot.active {
+      width: 24px;
+      border-radius: 4px;
+      background: var(--color-primary);
+    }
+
+    .cta-area {
+      padding: 0 32px 60px;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="screen">
+      <a href="#" class="skip-link">Pomiń</a>
+
+      <div class="illustration-area">
+        <div class="illustration">
+          <svg viewBox="0 0 120 120">
+            <circle cx="30" cy="80" r="18"/>
+            <circle cx="90" cy="80" r="18"/>
+            <path d="M30 80l18-36h18l10 18"/>
+            <path d="M66 44l24 36"/>
+            <path d="M48 44l-10 18"/>
+            <circle cx="66" cy="44" r="4" fill="var(--color-primary)" stroke="none"/>
+            <path d="M40 30l10-10 10 5" stroke-width="1.5"/>
+            <circle cx="60" cy="25" r="6" stroke-width="1.5"/>
+            <path d="M85 35l5-3 5 5" stroke-width="1" opacity="0.4"/>
+            <path d="M20 40l-5-5 3-5" stroke-width="1" opacity="0.4"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="content-section">
+        <div class="dots">
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        <h1>Zbieraj punkty za każdy zakup</h1>
+        <p>Kupuj rowery, części i akcesoria — a my nagrodzimy Twoją lojalność specjalnymi ofertami i rabatami.</p>
+      </div>
+
+      <div class="cta-area">
+        <button class="btn-primary">Rozpocznij</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

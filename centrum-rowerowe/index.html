@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centrum Rowerowe — Mobile App Concept by Appchance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0a0f;
+      color: white;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero Header */
+    .hero {
+      text-align: center;
+      padding: 60px 24px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255,78,0,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .logo-mark {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #ff4e00, #ff7a33);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+
+    .logo-mark svg {
+      width: 32px;
+      height: 32px;
+      fill: none;
+      stroke: white;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #ff4e00, #009ce2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero .subtitle {
+      font-size: 16px;
+      color: rgba(255,255,255,0.5);
+      font-weight: 400;
+    }
+
+    .hero .subtitle strong {
+      color: rgba(255,255,255,0.7);
+      font-weight: 600;
+    }
+
+    /* Color Palette */
+    .palette {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+
+    .color-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+      font-weight: 500;
+    }
+
+    .color-hex {
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+      font-family: monospace;
+    }
+
+    /* Grid */
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      padding: 24px 32px 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .screen-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      transition: transform 0.3s ease;
+    }
+
+    .screen-item:hover {
+      transform: translateY(-8px);
+    }
+
+    .screen-item iframe {
+      width: 375px;
+      height: 812px;
+      border: none;
+      border-radius: 44px;
+      box-shadow:
+        0 0 0 2px #222,
+        0 0 0 6px #333,
+        0 0 0 8px #222,
+        0 20px 60px rgba(0,0,0,0.5);
+      transform: scale(0.58);
+      transform-origin: top center;
+      pointer-events: none;
+      margin-bottom: -340px;
+    }
+
+    .screen-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .screen-number {
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px 24px 60px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer a {
+      color: var(--color-primary, #ff4e00);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Click to open */
+    .open-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .open-link:hover {
+      color: #ff4e00;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="logo-mark">
+      <svg viewBox="0 0 32 32">
+        <circle cx="8" cy="22" r="6"/>
+        <circle cx="24" cy="22" r="6"/>
+        <path d="M8 22l6-12h6l3 6"/>
+        <path d="M20 10l4 12"/>
+      </svg>
+    </div>
+    <h1><span>Centrum Rowerowe</span></h1>
+    <h1 style="font-size: 24px; font-weight: 600; color: rgba(255,255,255,0.8); margin-bottom: 8px;">Koncept aplikacji mobilnej</h1>
+    <p class="subtitle">Zaprojektowano przez <strong>Appchance</strong></p>
+  </div>
+
+  <!-- Brand Colors -->
+  <div class="palette">
+    <div class="color-swatch">
+      <div class="swatch" style="background: #ff4e00;"></div>
+      <div class="color-label">Primary</div>
+      <div class="color-hex">#ff4e00</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch" style="background: #009ce2;"></div>
+      <div class="color-label">Secondary</div>
+      <div class="color-hex">#009ce2</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch" style="background: #dbb768;"></div>
+      <div class="color-label">Accent</div>
+      <div class="color-hex">#dbb768</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch" style="background: #11ac00;"></div>
+      <div class="color-label">Success</div>
+      <div class="color-hex">#11ac00</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch" style="background: #1a1a1a;"></div>
+      <div class="color-label">Text</div>
+      <div class="color-hex">#1a1a1a</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch" style="background: #f5f5f7; border-color: rgba(255,255,255,0.2);"></div>
+      <div class="color-label">Background</div>
+      <div class="color-hex">#f5f5f7</div>
+    </div>
+  </div>
+
+  <!-- Screen Gallery -->
+  <div class="screens-grid">
+    <div class="screen-item">
+      <iframe src="screens/01-splash.html" loading="lazy"></iframe>
+      <div class="screen-number">01</div>
+      <div class="screen-label">Splash Screen</div>
+      <a href="screens/01-splash.html" class="open-link" target="_blank">Otwórz pełny widok</a>
+    </div>
+    <div class="screen-item">
+      <iframe src="screens/02-onboarding.html" loading="lazy"></iframe>
+      <div class="screen-number">02</div>
+      <div class="screen-label">Onboarding</div>
+      <a href="screens/02-onboarding.html" class="open-link" target="_blank">Otwórz pełny widok</a>
+    </div>
+    <div class="screen-item">
+      <iframe src="screens/03-home.html" loading="lazy"></iframe>
+      <div class="screen-number">03</div>
+      <div class="screen-label">Ekran główny</div>
+      <a href="screens/03-home.html" class="open-link" target="_blank">Otwórz pełny widok</a>
+    </div>
+    <div class="screen-item">
+      <iframe src="screens/04-catalog.html" loading="lazy"></iframe>
+      <div class="screen-number">04</div>
+      <div class="screen-label">Katalog produktów</div>
+      <a href="screens/04-catalog.html" class="open-link" target="_blank">Otwórz pełny widok</a>
+    </div>
+    <div class="screen-item">
+      <iframe src="screens/05-product-detail.html" loading="lazy"></iframe>
+      <div class="screen-number">05</div>
+      <div class="screen-label">Karta produktu</div>
+      <a href="screens/05-product-detail.html" class="open-link" target="_blank">Otwórz pełny widok</a>
+    </div>
+    <div class="screen-item">
+      <iframe src="screens/06-loyalty.html" loading="lazy"></iframe>
+      <div class="screen-number">06</div>
+      <div class="screen-label">Karta lojalnościowa</div>
+      <a href="screens/06-loyalty.html" class="open-link" target="_blank">Otwórz pełny widok</a>
+    </div>
+    <div class="screen-item">
+      <iframe src="screens/07-offers.html" loading="lazy"></iframe>
+      <div class="screen-number">07</div>
+      <div class="screen-label">Oferty</div>
+      <a href="screens/07-offers.html" class="open-link" target="_blank">Otwórz pełny widok</a>
+    </div>
+    <div class="screen-item">
+      <iframe src="screens/08-profile.html" loading="lazy"></iframe>
+      <div class="screen-number">08</div>
+      <div class="screen-label">Profil użytkownika</div>
+      <a href="screens/08-profile.html" class="open-link" target="_blank">Otwórz pełny widok</a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Centrum Rowerowe — Mobile Loyalty App Concept</p>
+    <p style="margin-top: 8px;">Designed by <a href="https://appchance.com">Appchance</a> &middot; March 2026</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1.0">
+  <title>Centrum Rowerowe — Karta lojalnościowa</title>
+  <link rel="stylesheet" href="../shared.css">
+  <style>
+    .screen { background: var(--color-bg); }
+    .status-bar { background: var(--color-bg); }
+
+    .page-header {
+      padding: 0 20px 20px;
+      background: var(--color-bg);
+    }
+
+    .page-header h1 {
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    /* Loyalty Card */
+    .loyalty-card {
+      margin: 0 20px 24px;
+      height: 200px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ff4e00 0%, #ff7a33 40%, #009ce2 100%);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(255,78,0,0.3);
+    }
+
+    .loyalty-card::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .loyalty-card::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      left: -20px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-brand {
+      font-size: 16px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .card-tier {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.9);
+      background: rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      backdrop-filter: blur(4px);
+    }
+
+    .card-points {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-points .label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 4px;
+    }
+
+    .card-points .value {
+      font-size: 40px;
+      font-weight: 800;
+      color: white;
+      line-height: 1;
+    }
+
+    .card-points .unit {
+      font-size: 16px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.8);
+      margin-left: 4px;
+    }
+
+    .card-number {
+      position: absolute;
+      bottom: 24px;
+      right: 28px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 2px;
+      z-index: 1;
+    }
+
+    /* Progress */
+    .progress-section {
+      margin: 0 20px 24px;
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .progress-header h3 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .progress-header span {
+      font-size: 13px;
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    .progress-bar-wrap {
+      height: 8px;
+      background: var(--color-bg);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 62%;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+      border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--color-text-tertiary);
+    }
+
+    /* QR Section */
+    .qr-section {
+      margin: 0 20px 24px;
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .qr-placeholder {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 16px;
+      background: var(--color-text-primary);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .qr-placeholder::before {
+      content: '';
+      width: 100px;
+      height: 100px;
+      background: repeating-conic-gradient(var(--color-text-primary) 0% 25%, white 0% 50%) 50% / 12px 12px;
+      border-radius: 4px;
+    }
+
+    .qr-placeholder .qr-logo {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      background: white;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-placeholder .qr-logo svg {
+      width: 16px;
+      height: 16px;
+      color: var(--color-primary);
+    }
+
+    .qr-label {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .qr-sublabel {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+    }
+
+    /* Transactions */
+    .transactions-section {
+      margin: 0 20px;
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      padding-bottom: 100px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .transactions-section h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .tx-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--color-divider);
+    }
+
+    .tx-item:last-child { border-bottom: none; }
+
+    .tx-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tx-icon.earn {
+      background: #e6ffe6;
+    }
+
+    .tx-icon.earn svg {
+      color: var(--color-success);
+    }
+
+    .tx-icon.spend {
+      background: #fff0e6;
+    }
+
+    .tx-icon.spend svg {
+      color: var(--color-primary);
+    }
+
+    .tx-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .tx-info {
+      flex: 1;
+    }
+
+    .tx-title {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .tx-date {
+      font-size: 12px;
+      color: var(--color-text-tertiary);
+      margin-top: 2px;
+    }
+
+    .tx-points {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .tx-points.positive { color: var(--color-success); }
+    .tx-points.negative { color: var(--color-text-secondary); }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="screen">
+      <div class="status-bar">
+        <span class="time">9:41</span>
+        <div class="icons">
+          <svg viewBox="0 0 16 16"><path d="M1 10l3-3 3 3 5-5 3 3" fill="none"/></svg>
+          <svg viewBox="0 0 16 16"><rect x="1" y="4" width="10" height="8" rx="1"/><path d="M11 6h2a1 1 0 011 1v2a1 1 0 01-1 1h-2"/></svg>
+        </div>
+      </div>
+
+      <div class="page-header">
+        <h1>Karta lojalnościowa</h1>
+      </div>
+
+      <!-- Loyalty Card -->
+      <div class="loyalty-card">
+        <div class="card-top">
+          <div class="card-brand">Centrum Rowerowe</div>
+          <div class="card-tier">Srebrny</div>
+        </div>
+        <div class="card-points">
+          <div class="label">Twoje punkty</div>
+          <div class="value">1 250<span class="unit">pkt</span></div>
+        </div>
+        <div class="card-number">**** **** 7842</div>
+      </div>
+
+      <!-- Progress to next tier -->
+      <div class="progress-section">
+        <div class="progress-header">
+          <h3>Do poziomu Złoty</h3>
+          <span>750 pkt</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill"></div>
+        </div>
+        <div class="progress-labels">
+          <span>Srebrny — 1 250 pkt</span>
+          <span>Złoty — 2 000 pkt</span>
+        </div>
+      </div>
+
+      <!-- QR Code -->
+      <div class="qr-section">
+        <div class="qr-placeholder">
+          <div class="qr-logo">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="var(--color-primary)" stroke="none"/></svg>
+          </div>
+        </div>
+        <div class="qr-label">Pokaż w sklepie</div>
+        <div class="qr-sublabel">Skanuj kod, aby zbierać punkty</div>
+      </div>
+
+      <!-- Transaction History -->
+      <div class="transactions-section">
+        <h3>Ostatnie transakcje</h3>
+        <div class="tx-item">
+          <div class="tx-icon earn">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="5 12 12 5 19 12"/></svg>
+          </div>
+          <div class="tx-info">
+            <div class="tx-title">Kask Giro Syntax MIPS</div>
+            <div class="tx-date">15.03.2026</div>
+          </div>
+          <div class="tx-points positive">+40 pkt</div>
+        </div>
+        <div class="tx-item">
+          <div class="tx-icon earn">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="5 12 12 5 19 12"/></svg>
+          </div>
+          <div class="tx-info">
+            <div class="tx-title">Serwis — przegląd roczny</div>
+            <div class="tx-date">10.03.2026</div>
+          </div>
+          <div class="tx-points positive">+80 pkt</div>
+        </div>
+        <div class="tx-item">
+          <div class="tx-icon spend">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 19 19 12"/></svg>
+          </div>
+          <div class="tx-info">
+            <div class="tx-title">Wymiana na rabat 10%</div>
+            <div class="tx-date">01.03.2026</div>
+          </div>
+          <div class="tx-points negative">-200 pkt</div>
+        </div>
+        <div class="tx-item">
+          <div class="tx-icon earn">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="5 12 12 5 19 12"/></svg>
+          </div>
+          <div class="tx-info">
+            <div class="tx-title">Opony Continental 29"</div>
+            <div class="tx-date">22.02.2026</div>
+          </div>
+          <div class="tx-points positive">+120 pkt</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

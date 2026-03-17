@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1.0">
+  <title>Centrum Rowerowe — Oferty</title>
+  <link rel="stylesheet" href="../shared.css">
+  <style>
+    .screen { background: var(--color-bg); }
+    .status-bar { background: var(--color-surface); }
+
+    .page-header {
+      background: var(--color-surface);
+      padding: 0 20px 0;
+    }
+
+    .page-header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid var(--color-border);
+      background: var(--color-surface);
+      padding: 0 20px;
+    }
+
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 12px 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-text-tertiary);
+      position: relative;
+      text-decoration: none;
+    }
+
+    .tab.active {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    .tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--color-primary);
+      border-radius: 1px;
+    }
+
+    .offers-list {
+      padding: 16px 20px 100px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .offer-card-big {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .offer-banner {
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .offer-banner.gradient-1 {
+      background: linear-gradient(135deg, #ff4e00, #ff7a33);
+    }
+
+    .offer-banner.gradient-2 {
+      background: linear-gradient(135deg, #009ce2, #00b8ff);
+    }
+
+    .offer-banner.gradient-3 {
+      background: linear-gradient(135deg, #11ac00, #2dd81a);
+    }
+
+    .offer-banner.gradient-4 {
+      background: linear-gradient(135deg, #dbb768, #f0d68a);
+    }
+
+    .offer-discount {
+      font-size: 44px;
+      font-weight: 800;
+      color: white;
+      line-height: 1;
+    }
+
+    .offer-discount span {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+
+    .offer-banner svg {
+      width: 80px;
+      height: 80px;
+      color: rgba(255,255,255,0.2);
+      position: absolute;
+      right: 20px;
+    }
+
+    .offer-body {
+      padding: 16px 20px;
+    }
+
+    .offer-title-big {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .offer-desc {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .offer-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .offer-expiry-tag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--color-text-tertiary);
+    }
+
+    .offer-expiry-tag svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .offer-expiry-tag.urgent {
+      color: var(--color-danger);
+    }
+
+    .offer-activate-btn {
+      padding: 10px 20px;
+      background: var(--color-primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .offer-activate-btn.activated {
+      background: var(--color-bg);
+      color: var(--color-success);
+      border: 1px solid var(--color-success);
+    }
+
+    /* Points multiplier card */
+    .points-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+    }
+
+    .points-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      background: #fff0e6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .points-icon svg {
+      width: 28px;
+      height: 28px;
+      color: var(--color-primary);
+    }
+
+    .points-info {
+      flex: 1;
+    }
+
+    .points-info h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .points-info p {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="screen">
+      <div class="status-bar">
+        <span class="time">9:41</span>
+        <div class="icons">
+          <svg viewBox="0 0 16 16"><path d="M1 10l3-3 3 3 5-5 3 3" fill="none"/></svg>
+          <svg viewBox="0 0 16 16"><rect x="1" y="4" width="10" height="8" rx="1"/><path d="M11 6h2a1 1 0 011 1v2a1 1 0 01-1 1h-2"/></svg>
+        </div>
+      </div>
+
+      <div class="page-header">
+        <h1>Oferty</h1>
+      </div>
+
+      <div class="tabs">
+        <a class="tab active">Wszystkie</a>
+        <a class="tab">Dla Ciebie</a>
+        <a class="tab">Wygasające</a>
+      </div>
+
+      <div class="offers-list">
+        <!-- Offer 1: Discount -->
+        <div class="offer-card-big">
+          <div class="offer-banner gradient-1">
+            <div class="offer-discount">-30%<span>na rowery elektryczne</span></div>
+            <svg viewBox="0 0 80 80"><circle cx="20" cy="55" r="12"/><circle cx="60" cy="55" r="12"/><path d="M20 55l12-24h12l6 12"/><path d="M44 31l16 24"/></svg>
+          </div>
+          <div class="offer-body">
+            <div class="offer-title-big">Wyprzedaż rowerów elektrycznych</div>
+            <div class="offer-desc">Kross, Merida i Giant — modele 2025 w najniższych cenach. Ilość ograniczona!</div>
+            <div class="offer-footer">
+              <div class="offer-expiry-tag urgent">
+                <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><path d="M8 4v4l3 3"/></svg>
+                Zostały 3 dni
+              </div>
+              <button class="offer-activate-btn">Aktywuj</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Offer 2: Points multiplier -->
+        <div class="offer-card-big">
+          <div class="points-card">
+            <div class="points-icon">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div class="points-info">
+              <h3>Podwójne punkty za akcesoria</h3>
+              <p>Zbieraj x2 punkty na wszystkie akcesoria rowerowe</p>
+            </div>
+          </div>
+          <div class="offer-body" style="padding-top: 0;">
+            <div class="offer-footer">
+              <div class="offer-expiry-tag">
+                <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><path d="M8 4v4l3 3"/></svg>
+                Ważne do 31.03
+              </div>
+              <button class="offer-activate-btn activated">
+                Aktywna
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Offer 3: Free delivery -->
+        <div class="offer-card-big">
+          <div class="offer-banner gradient-3">
+            <div class="offer-discount" style="font-size: 28px;">Darmowa<span>dostawa od 300 zł</span></div>
+            <svg viewBox="0 0 80 80"><rect x="5" y="25" width="50" height="30" rx="3"/><circle cx="20" cy="58" r="6"/><circle cx="50" cy="58" r="6"/><path d="M55 35h15l8 12v8h-18"/></svg>
+          </div>
+          <div class="offer-body">
+            <div class="offer-title-big">Darmowa przesyłka na cały asortyment</div>
+            <div class="offer-desc">Przy zamówieniach powyżej 300 zł — wysyłka gratis kurierem DPD lub InPost.</div>
+            <div class="offer-footer">
+              <div class="offer-expiry-tag">
+                <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><path d="M8 4v4l3 3"/></svg>
+                Ważne do 15.04
+              </div>
+              <button class="offer-activate-btn">Aktywuj</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Offer 4: Service -->
+        <div class="offer-card-big">
+          <div class="offer-banner gradient-2">
+            <div class="offer-discount" style="font-size: 32px;">-50%<span>na pierwszy serwis</span></div>
+            <svg viewBox="0 0 80 80"><path d="M45 20a1 1 0 000 1.4l4 4a1 1 0 001.4 0l10-10a16 16 0 01-21 21L20 55.4a5 5 0 01-7-7l19-19a16 16 0 0121-21L45 20z" stroke-width="2"/></svg>
+          </div>
+          <div class="offer-body">
+            <div class="offer-title-big">Połowa ceny za serwis rowerowy</div>
+            <div class="offer-desc">Dla nowych członków programu lojalnościowego — przegląd podstawowy za pół ceny.</div>
+            <div class="offer-footer">
+              <div class="offer-expiry-tag">
+                <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><path d="M8 4v4l3 3"/></svg>
+                Ważne do 30.04
+              </div>
+              <button class="offer-activate-btn">Aktywuj</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Bar -->
+      <div class="tab-bar">
+        <a class="tab-item">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Główna</span>
+        </a>
+        <a class="tab-item">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+          <span>Sklep</span>
+        </a>
+        <a class="tab-item">
+          <svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 012-2h2"/><path d="M17 3h2a2 2 0 012 2v2"/><path d="M21 17v2a2 2 0 01-2 2h-2"/><path d="M7 21H5a2 2 0 01-2-2v-2"/></svg>
+          <span>Skanuj</span>
+        </a>
+        <a class="tab-item active">
+          <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span>Oferty</span>
+        </a>
+        <a class="tab-item">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Profil</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

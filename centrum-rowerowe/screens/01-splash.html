@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1.0">
+  <title>Centrum Rowerowe — Splash</title>
+  <link rel="stylesheet" href="../shared.css">
+  <style>
+    .screen {
+      background: linear-gradient(145deg, #ff4e00 0%, #e04500 50%, #cc3500 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    .logo-icon {
+      width: 100px;
+      height: 100px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo-icon svg {
+      width: 56px;
+      height: 56px;
+      stroke: white;
+      stroke-width: 1.5;
+    }
+
+    .brand-name {
+      font-size: 28px;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -0.5px;
+      text-align: center;
+    }
+
+    .brand-name span {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0.8;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .powered-by {
+      position: absolute;
+      bottom: 60px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+    }
+
+    .powered-by strong {
+      color: rgba(255,255,255,0.7);
+      font-weight: 600;
+    }
+
+    /* Decorative circles */
+    .deco-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .deco-circle.c1 { width: 300px; height: 300px; top: -100px; right: -80px; }
+    .deco-circle.c2 { width: 200px; height: 200px; bottom: -50px; left: -60px; }
+    .deco-circle.c3 { width: 150px; height: 150px; top: 40%; left: -40px; background: rgba(255,255,255,0.03); }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="screen">
+      <div class="deco-circle c1"></div>
+      <div class="deco-circle c2"></div>
+      <div class="deco-circle c3"></div>
+
+      <div class="logo-container">
+        <div class="logo-icon">
+          <!-- Bicycle icon -->
+          <svg viewBox="0 0 48 48">
+            <circle cx="12" cy="32" r="8"/>
+            <circle cx="36" cy="32" r="8"/>
+            <path d="M12 32l8-16h8l4 8"/>
+            <path d="M28 16l8 16"/>
+            <path d="M20 16l-4 8"/>
+            <circle cx="28" cy="16" r="2" fill="white" stroke="none"/>
+          </svg>
+        </div>
+        <div class="brand-name">
+          Centrum Rowerowe
+          <span>Twoja jazda, Twój styl</span>
+        </div>
+      </div>
+
+      <div class="powered-by">
+        Powered by <strong>Appchance</strong>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

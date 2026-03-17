@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1.0">
+  <title>Centrum Rowerowe — Profil</title>
+  <link rel="stylesheet" href="../shared.css">
+  <style>
+    .screen { background: var(--color-bg); }
+    .status-bar { background: var(--color-bg); }
+
+    .profile-header {
+      text-align: center;
+      padding: 10px 20px 24px;
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      font-size: 28px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .profile-name {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .profile-email {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .tier-badge svg {
+      width: 16px;
+      height: 16px;
+      color: #c0c0c0;
+      fill: #c0c0c0;
+      stroke: none;
+    }
+
+    /* Stats */
+    .stats-row {
+      display: flex;
+      margin: 0 20px 24px;
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 16px 8px;
+      position: relative;
+    }
+
+    .stat + .stat::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 16px;
+      bottom: 16px;
+      width: 1px;
+      background: var(--color-divider);
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--color-text-primary);
+      margin-bottom: 4px;
+    }
+
+    .stat-value.primary {
+      color: var(--color-primary);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--color-text-tertiary);
+      font-weight: 500;
+    }
+
+    /* Menu Sections */
+    .menu-section {
+      margin: 0 20px 16px;
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 4px 20px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--color-divider);
+      text-decoration: none;
+      color: var(--color-text-primary);
+    }
+
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .menu-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .menu-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .menu-icon.orange { background: #fff0e6; color: var(--color-primary); }
+    .menu-icon.blue { background: #e6f4ff; color: var(--color-secondary); }
+    .menu-icon.green { background: #e6ffe6; color: var(--color-success); }
+    .menu-icon.purple { background: #f0e6ff; color: #8b5cf6; }
+    .menu-icon.gray { background: var(--color-bg); color: var(--color-text-secondary); }
+
+    .menu-text {
+      flex: 1;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .menu-chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--color-text-tertiary);
+    }
+
+    .menu-badge {
+      background: var(--color-primary);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+    }
+
+    /* Logout */
+    .logout-section {
+      margin: 8px 20px 24px;
+      text-align: center;
+    }
+
+    .logout-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: none;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-family: var(--font-primary);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .logout-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .app-version {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--color-text-tertiary);
+      padding-bottom: 100px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="screen">
+      <div class="status-bar">
+        <span class="time">9:41</span>
+        <div class="icons">
+          <svg viewBox="0 0 16 16"><path d="M1 10l3-3 3 3 5-5 3 3" fill="none"/></svg>
+          <svg viewBox="0 0 16 16"><rect x="1" y="4" width="10" height="8" rx="1"/><path d="M11 6h2a1 1 0 011 1v2a1 1 0 01-1 1h-2"/></svg>
+        </div>
+      </div>
+
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div class="avatar">MK</div>
+        <div class="profile-name">Marek Kowalski</div>
+        <div class="profile-email">marek.kowalski@gmail.com</div>
+        <div class="tier-badge">
+          <svg viewBox="0 0 16 16"><polygon points="8 1 10 6 15 6.5 11.3 9.8 12.2 14.8 8 12.5 3.8 14.8 4.7 9.8 1 6.5 6 6"/></svg>
+          Poziom Srebrny
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-value primary">1 250</div>
+          <div class="stat-label">Punkty</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">12</div>
+          <div class="stat-label">Oferty</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">2024</div>
+          <div class="stat-label">Członek od</div>
+        </div>
+      </div>
+
+      <!-- Menu: Account -->
+      <div class="menu-section">
+        <a class="menu-item">
+          <div class="menu-icon orange">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <span class="menu-text">Dane osobowe</span>
+          <svg class="menu-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a class="menu-item">
+          <div class="menu-icon blue">
+            <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <span class="menu-text">Metody płatności</span>
+          <svg class="menu-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a class="menu-item">
+          <div class="menu-icon green">
+            <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          </div>
+          <span class="menu-text">Powiadomienia</span>
+          <span class="menu-badge">3</span>
+          <svg class="menu-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+
+      <!-- Menu: Preferences -->
+      <div class="menu-section">
+        <a class="menu-item">
+          <div class="menu-icon purple">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <span class="menu-text">Ulubione salony</span>
+          <svg class="menu-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a class="menu-item">
+          <div class="menu-icon gray">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          </div>
+          <span class="menu-text">Preferencje roweru</span>
+          <svg class="menu-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+
+      <!-- Menu: Support -->
+      <div class="menu-section">
+        <a class="menu-item">
+          <div class="menu-icon gray">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <span class="menu-text">Pomoc i wsparcie</span>
+          <svg class="menu-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a class="menu-item">
+          <div class="menu-icon gray">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <span class="menu-text">Regulamin i prywatność</span>
+          <svg class="menu-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+
+      <!-- Logout -->
+      <div class="logout-section">
+        <button class="logout-btn">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Wyloguj się
+        </button>
+        <div class="app-version">Centrum Rowerowe v1.0.0</div>
+      </div>
+
+      <!-- Tab Bar -->
+      <div class="tab-bar">
+        <a class="tab-item">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Główna</span>
+        </a>
+        <a class="tab-item">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+          <span>Sklep</span>
+        </a>
+        <a class="tab-item">
+          <svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 012-2h2"/><path d="M17 3h2a2 2 0 012 2v2"/><path d="M21 17v2a2 2 0 01-2 2h-2"/><path d="M7 21H5a2 2 0 01-2-2v-2"/></svg>
+          <span>Skanuj</span>
+        </a>
+        <a class="tab-item">
+          <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span>Oferty</span>
+        </a>
+        <a class="tab-item active">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Profil</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
